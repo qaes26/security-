@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفات العصابة - سري للغاية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            background-color: #111;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                #1a1a1a 1px,
+                #1a1a1a 2px
+            );
+            color: #d4d4d4;
+            overflow-x: hidden;
+        }
+        
+        .cairo-font {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تصميم الملف الخارجي */
+        .folder-container {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .folder {
+            background-color: #dcbfa3;
+            width: 100%;
+            height: 220px;
+            position: relative;
+            border-radius: 0 5px 5px 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 1px solid #8c7b65;
+        }
+
+        /* لسان الملف */
+        .folder::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: 0;
+            width: 100px;
+            height: 15px;
+            background-color: #dcbfa3;
+            border-radius: 5px 5px 0 0;
+            border: 1px solid #8c7b65;
+            border-bottom: none;
+        }
+
+        .folder:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            background-color: #e6cbb1;
+        }
+
+        .folder-label {
+            background-color: #f5f5f5;
+            color: #000;
+            padding: 10px 30px;
+            border: 1px solid #ccc;
+            transform: rotate(-2deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .confidential-stamp {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            border: 3px solid #b91c1c;
+            color: #b91c1c;
+            padding: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(15deg);
+            opacity: 0.7;
+            text-transform: uppercase;
+        }
+
+        /* نافذة الملف المفتوح */
+        .file-modal {
+            background-color: #fcfbf9;
+            background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            color: #1f2937;
+        }
+
+        .paper-clip {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            background: #555;
+            border-radius: 10px;
+            z-index: 50;
+        }
+
+        .typewriter-text {
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- العنوان -->
+    <header class="text-center mb-16 relative z-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-red-700 tracking-widest uppercase mb-4" style="text-shadow: 2px 2px 4px #000;">
+            أرشيف التحقيق السري
+        </h1>
+        <div class="inline-block border-y-2 border-red-700 py-1 px-6 text-red-600 tracking-[0.5em] text-sm">
+            TOP SECRET CLEARANCE
+        </div>
+    </header>
+
+    <!-- شبكة الملفات -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl w-full px-4 z-10">
+        <!-- سيتم توليد الملفات هنا -->
+    </main>
+
+    <!-- التوقيع -->
+    <footer class="mt-20 text-center text-gray-600 text-xs cairo-font">
+        <p>نظام الأرشفة الجنائية 2026</p>
+        <p class="mt-2 text-yellow-600 font-bold">إعداد وتصميم: قيس جازي</p>
+    </footer>
+
+    <!-- نافذة عرض الملف (Modal) -->
+    <div id="fileModal" class="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300 p-4 backdrop-blur-sm" onclick="closeModal(event)">
+        
+        <div class="file-modal w-full max-w-xl relative transform scale-90 transition-transform duration-300 p-8 rounded-sm rotate-1 shadow-2xl" onclick="event.stopPropagation()">
+            
+            <!-- ختم عالي السرية داخل الملف -->
+            <div class="absolute top-4 right-4 border-4 border-red-800 text-red-800 px-2 py-1 font-bold text-xl opacity-30 rotate-[-15deg]">
+                سري للغاية
+            </div>
+
+            <!-- مشبك الورق -->
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-8 h-16 border-4 border-gray-600 rounded-b-full border-t-0 z-10"></div>
+
+            <div class="flex flex-col items-center mt-6">
+                <!-- صورة افتراضية -->
+                <div class="w-32 h-32 bg-gray-200 border-2 border-gray-400 mb-6 flex items-center justify-center">
+                    <i data-lucide="user" class="w-16 h-16 text-gray-400"></i>
+                </div>
+
+                <h2 id="modalName" class="text-3xl font-bold mb-6 border-b-2 border-black pb-2 text-center cairo-font w-full"></h2>
+                
+                <div class="w-full text-right space-y-4">
+                    <div class="bg-gray-100 p-4 border border-gray-300 relative">
+                        <span class="absolute -top-3 right-4 bg-white px-2 text-xs font-bold text-gray-500">التهمة / الوصف</span>
+                        <p id="modalDesc" class="text-xl font-bold text-red-900 typewriter-text leading-relaxed text-center"></p>
+                    </div>
+
+                    <div class="flex justify-between text-xs text-gray-500 font-mono mt-8 border-t border-gray-300 pt-2">
+                        <span>Case #: <span id="caseId"></span></span>
+                        <span>Status: <span class="text-red-600 font-bold">WANTED</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeModal()" class="absolute top-2 left-2 text-gray-400 hover:text-red-600 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // البيانات كما طلبها المستخدم حرفياً
+        const gangMembers = [
+            { name: "علوش", desc: "زعيم العصابه واطيب قلب فيهم" },
+            { name: "ايهاب", desc: "نسونجي القروب وقلبو فندق" },
+            { name: "محمد", desc: "قاصر الشله بس اكثرهم ذكاء" },
+            { name: "نغم", desc: "كيكه القروب وطيوبه كثير" },
+            { name: "نور", desc: "بنت قيس اكثر بنت حساسه بكل القروب" },
+            { name: "ملاك", desc: "اكثر وحده بتضحك بالقروب وبتعرفش ليش" },
+            { name: "البارون سليمان", desc: "بتفهمش شو بدو بس اكثر واحد عاقل بالشله" }
+        ];
+
+        const mainContainer = document.querySelector('main');
+        const modal = document.getElementById('fileModal');
+        const modalContent = modal.querySelector('.file-modal');
+
+        function renderFiles() {
+            mainContainer.innerHTML = gangMembers.map((member, index) => `
+                <div class="folder-container" onclick="openFile(${index})">
+                    <div class="folder group">
+                        <!-- اسم الملف من الخارج فقط -->
+                        <div class="folder-label cairo-font">
+                            ${member.name}
+                        </div>
+                        
+                        <div class="confidential-stamp">CONFIDENTIAL</div>
+                        
+                        <div class="absolute top-4 right-4 text-[10px] text-gray-600 font-mono opacity-50">
+                            FILE #${2026 + index}
+                        </div>
+
+                        <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity text-red-800 text-xs font-bold">
+                            اضغط للفتح
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openFile(index) {
+            const member = gangMembers[index];
+            document.getElementById('modalName').innerText = member.name;
+            document.getElementById('modalDesc').innerText = member.desc;
+            document.getElementById('caseId').innerText = `882-X-${index + 1}`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-90');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== modal && event.target.closest('button') === null) return;
+            
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        renderFiles();
+    </script>
+</body>
+</html>
+
+
